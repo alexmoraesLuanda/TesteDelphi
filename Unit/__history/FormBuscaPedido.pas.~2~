@@ -1,0 +1,41 @@
+unit FormBuscaPedido;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls;
+
+type
+  TFrmBuscaPedido = class(TForm)
+    GroupBox1: TGroupBox;
+    EditBuscaPedido: TEdit;
+    procedure EditBuscaPedidoKeyPress(Sender: TObject; var Key: Char);
+    procedure FormShow(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmBuscaPedido: TFrmBuscaPedido;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFrmBuscaPedido.EditBuscaPedidoKeyPress(Sender: TObject; var Key: Char);
+begin
+if not (Key in ['0'..'9', #8]) then
+  begin
+    Key := #0;
+  end;
+end;
+
+procedure TFrmBuscaPedido.FormShow(Sender: TObject);
+begin
+ModalResult:= mrOk;
+end;
+
+end.

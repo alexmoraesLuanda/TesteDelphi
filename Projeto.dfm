@@ -1,0 +1,541 @@
+object FormPedidoVenda: TFormPedidoVenda
+  Left = 0
+  Top = 0
+  Caption = 'Pedidos de Venda'
+  ClientHeight = 463
+  ClientWidth = 1030
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  KeyPreview = True
+  OldCreateOrder = False
+  Position = poDesktopCenter
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 0
+    Top = 0
+    Width = 1030
+    Height = 463
+    Align = alClient
+    TabOrder = 0
+    object DBGResultado: TDBGrid
+      Left = 1
+      Top = 193
+      Width = 1028
+      Height = 215
+      Align = alClient
+      Ctl3D = False
+      DataSource = DataModulo.DSPedidosProdutos
+      DrawingStyle = gdsGradient
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -12
+      Font.Name = 'Arial'
+      Font.Style = []
+      Options = [dgEditing, dgTitles, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgConfirmDelete, dgCancelOnExit, dgTitleClick]
+      ParentCtl3D = False
+      ParentFont = False
+      TabOrder = 0
+      TitleFont.Charset = DEFAULT_CHARSET
+      TitleFont.Color = clWindowText
+      TitleFont.Height = -11
+      TitleFont.Name = 'MS Sans Serif'
+      TitleFont.Style = []
+      OnDrawColumnCell = DBGResultadoDrawColumnCell
+      OnKeyDown = DBGResultadoKeyDown
+      Columns = <
+        item
+          Expanded = False
+          FieldName = 'autoincrem'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Title.Caption = 'Neg.'
+          Title.Font.Charset = ANSI_CHARSET
+          Title.Font.Color = clWindowText
+          Title.Font.Height = -11
+          Title.Font.Name = 'Arial'
+          Title.Font.Style = []
+          Width = 35
+          Visible = True
+        end
+        item
+          Alignment = taCenter
+          Expanded = False
+          FieldName = 'numeropedido'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Title.Alignment = taCenter
+          Title.Caption = 'Pedido'
+          Title.Font.Charset = ANSI_CHARSET
+          Title.Font.Color = clWindowText
+          Title.Font.Height = -11
+          Title.Font.Name = 'Arial'
+          Title.Font.Style = []
+          Width = 90
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'codigo_produto'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Title.Caption = 'C'#243'd. Produto'
+          Title.Font.Charset = ANSI_CHARSET
+          Title.Font.Color = clWindowText
+          Title.Font.Height = -11
+          Title.Font.Name = 'Arial'
+          Title.Font.Style = []
+          Width = 100
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'descricao'
+          Title.Caption = 'Descric'#227'o do Produto'
+          Width = 540
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'quantidade'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Title.Caption = 'Qtd.'
+          Title.Font.Charset = ANSI_CHARSET
+          Title.Font.Color = clWindowText
+          Title.Font.Height = -11
+          Title.Font.Name = 'Arial'
+          Title.Font.Style = []
+          Width = 60
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'vr_unitario'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Title.Caption = 'Vlr. Unit'#225'rio'
+          Title.Font.Charset = ANSI_CHARSET
+          Title.Font.Color = clWindowText
+          Title.Font.Height = -11
+          Title.Font.Name = 'Arial'
+          Title.Font.Style = []
+          Width = 90
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'total'
+          Title.Caption = 'Vlr. Total'
+          Width = 90
+          Visible = True
+        end>
+    end
+    object Panel2: TPanel
+      Left = 1
+      Top = 1
+      Width = 1028
+      Height = 192
+      Align = alTop
+      TabOrder = 1
+      object LabelProduto: TLabel
+        Left = 8
+        Top = 139
+        Width = 64
+        Height = 13
+        Caption = 'C'#243'd. Produto'
+      end
+      object Label1: TLabel
+        Left = 128
+        Top = 140
+        Width = 102
+        Height = 13
+        Caption = 'Descri'#231#227'o do Produto'
+      end
+      object Label2: TLabel
+        Left = 656
+        Top = 139
+        Width = 56
+        Height = 13
+        Caption = 'Quantidade'
+      end
+      object Label3: TLabel
+        Left = 834
+        Top = 140
+        Width = 80
+        Height = 13
+        Caption = 'Valor do Produto'
+      end
+      object EditCodProduto: TEdit
+        Left = 8
+        Top = 154
+        Width = 101
+        Height = 21
+        TabOrder = 0
+        OnExit = EditCodProdutoExit
+        OnKeyDown = EditCodProdutoKeyDown
+        OnKeyPress = EditCodProdutoKeyPress
+      end
+      object EditDescricaodoProduto: TEdit
+        Left = 120
+        Top = 154
+        Width = 521
+        Height = 21
+        CharCase = ecUpperCase
+        Color = 14680063
+        ReadOnly = True
+        TabOrder = 1
+      end
+      object EditValor: TMaskEdit
+        Left = 832
+        Top = 155
+        Width = 163
+        Height = 21
+        TabOrder = 2
+        Text = '0,00'
+        OnExit = EditValorExit
+        OnKeyDown = EditValorKeyDown
+      end
+      object Panel4: TPanel
+        Left = 1
+        Top = 1
+        Width = 1026
+        Height = 132
+        Align = alTop
+        BevelKind = bkSoft
+        TabOrder = 3
+        object Label4: TLabel
+          Left = 11
+          Top = 77
+          Width = 33
+          Height = 13
+          Caption = 'C'#243'digo'
+        end
+        object Label5: TLabel
+          Left = 114
+          Top = 77
+          Width = 63
+          Height = 13
+          Caption = 'Nome Cliente'
+        end
+        object SdBtNovoPedido: TSpeedButton
+          Left = 890
+          Top = 3
+          Width = 128
+          Height = 26
+          Hint = 'Novo Pedido'
+          Caption = 'Novo Pedido'
+          Glyph.Data = {
+            36060000424D3606000000000000360000002800000020000000100000000100
+            1800000000000006000000000000000000000000000000000000FFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF87BD985FA57666A87B66A87B60A67886BC97FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB9B9B99C9C9CA0
+            A0A0A0A0A09C9C9CB9B9B9FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF83B8917DCFAB6ACC9F6BCCA072C89F81B890FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB9B9B9A6A6A6A6
+            A6A6A7A7A7A3A3A3B8B8B8FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF7EB48A81DBB45ED19D60D29F6ACC9F7DB38BFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB8B8B8A8A8A8A5
+            A5A5A6A6A6A4A4A4B7B7B7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF7AB0858ADDBA66D1A168D3A471CFA37AAF86FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB7B7B7A9A9A9A7
+            A7A7A7A7A7A4A4A4B6B6B6FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF7AAF8391E0BF71D4A773D6A97DD0AA79AE83FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB8B8B8ABABABA8
+            A8A8A9A9A9A7A7A7B7B7B7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF85BB9781B68E
+            7FB58C7BB1877BB0843D874899E5C679D6AD7AD7AE8CD7B43E884A79AE8378AF
+            857BB2897FB78E80BD94BFB9BDB9B9B9B9B9B9B7B7B7B9B9B99B9B9BAFAFAFAA
+            AAAAAAAAAAABABAB9A9A9AB7B7B7B5B5B5B7B7B7B7B7B7BABABA6BB5888CDDBA
+            74CDA379D0A781D1AC8DD7B58BD4B087DBB588DBB67FD2AA7CD2AB7AD1A881D1
+            AC86D5AF8ED0B055A672A79EA4A9A9A9A5A5A5A6A6A6A7A7A7ABABABABABABAC
+            ACACACACACA9A9A9A8A8A8A6A6A6A7A7A7A8A8A8A8A8A89C9C9C6DB5889EE5C7
+            91DDBB91DDBC90DDBB90DDBB8FDDBA90DCBA90DCBA91DDBB91DEBC91DDBC90DD
+            BB90DEBC90D5B65AA875AAA1A7B0B0B0ADADADADADADADADADADADADADADADAD
+            ADADADADADADADADAEAEAEADADADADADADAEAEAEACACAC9F9F9F6CB588A6E7CB
+            9CDFC19CE0C29CE0C29DE0C29DE0C29BDFC19BDFC19DE0C39CE0C29CE0C29CE0
+            C29EE1C49AD8BB59A774AAA1A7B1B1B1AFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAF
+            AFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFB0B0B0ADADAD9F9F9F69B486A3EACE
+            9DE2C59EE3C79BE2C59AE2C492DBBAA6E3C7A7E3C88BD7B3A6E8CE9EE3C79AE1
+            C494E0BF8BD3B355A571A69EA3AEAEAEADADADADADADADADADAEAEAEADADADB0
+            B0B0B1B1B1ACACACB1B1B1ADADADACACACABABABA9A9A99C9C9C84BB967CB48B
+            78B18775AE8275AC803985469EE3C7B2E6CFB2E7D094DDBC39854578AE8178AF
+            847CB38981B78F81BE95BFB9BDB7B7B7B6B6B6B4B4B4B6B6B69A9A9AAFAFAFB2
+            B2B2B2B2B2ADADAD9A9A9AB8B8B8B6B6B6B8B8B8B9B9B9B9B9B9FFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF77AE81A1E4C8B9E8D3BAE9D598DABB75AD81FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB8B8B8ADADADB4
+            B4B4B4B4B4ABABABB6B6B6FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF76AF82A6E6CBC3EAD9C3EBDAA1DCBF74AE82FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB6B6B6AFAFAFB5
+            B5B5B5B5B5ACACACB5B5B5FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF79B387A8E5CBCBEBDDCAECDEA9DDC276B187FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB7B7B7AEAEAEB6
+            B6B6B6B6B6ADADADB5B5B5FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF7DB58CACECD3C9F0E0C9F1E1B3E7D07AB48BFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB8B8B8B0B0B0B6
+            B6B6B6B6B6B0B0B0B7B7B7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFF85BB9668B38568B48568B48567B48585BB95FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB8B8B89F9F9FA2
+            A2A2A2A2A29F9F9FB9B9B9FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+          NumGlyphs = 2
+          ParentShowHint = False
+          ShowHint = True
+          OnClick = SdBtNovoPedidoClick
+        end
+        object Label6: TLabel
+          Left = 832
+          Top = 74
+          Width = 64
+          Height = 13
+          Caption = 'Data Emiss'#227'o'
+        end
+        object SdBtInsereProduto: TSpeedButton
+          Left = 890
+          Top = 52
+          Width = 128
+          Height = 31
+          Caption = 'Gravar Pedido'
+          Glyph.Data = {
+            36060000424D3606000000000000360000002800000020000000100000000100
+            1800000000000006000000000000000000000000000000000000FFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFEEF4F0E8F2ECFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF8F8F8F5
+            F5F5FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFF2A965E29975EFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF9C9C9C9A
+            9A9AFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFEFE30986079DAB16ED7AA28965CF3F8F4FFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF9E9E9EA7A7A7A5
+            A5A59B9B9BFBFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFF28965B81D4AF82D7B076D3AA5AC897299A5DFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF9D9D9DA6A6A6ABABABA8
+            A8A8A1A1A19C9C9CFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FCFDFD319C64B0EBD3A0E0C490DBB983D6B06DD0A561D1A1299C61ECF3ECFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF9F9F9FAFAFAFB0B0B0ACACACAA
+            AAAAA7A7A7A3A3A39D9D9DF6F6F6FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            2FA165A4DFC5B5E6D1AEE5CD74D0A466CE9B73D1A963CD9D4BC48F189650FFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF9F9F9FADADADB3B3B3B2B2B2A3A3A3A1
+            A1A1A8A8A8A6A6A69F9F9F979797FFFFFFFFFFFFFFFFFFFFFFFFF0F8F32BA564
+            BCEDD9C2EAD8BCEAD777CDA489C8A39CDAB65AC89368CFA255C99452CC9924A1
+            5CECF4EBFFFFFFFFFFFFF7F7F79D9D9DB1B1B1B6B6B6B4B4B4A0A0A0D2D2D2D5
+            D5D59C9C9CA6A6A6A4A4A4A1A1A19C9C9CF6F6F6FFFFFFFFFFFFEFF7F239B171
+            B7E9D4BEEAD77ED0A971C397FFFFFFFFFFFF7CCFA14FC48E53C8954FC79146C3
+            8B26A55FFFFFFFFFFFFFF7F7F7A1A1A1B0B0B0B4B4B4A1A1A1C0C0C0FFFFFFFF
+            FFFFC2C2C29B9B9BA4A4A4A3A3A39E9E9E9D9D9DFFFFFFFFFFFFFFFFFFFFFFFF
+            40B67762C7957FCAA0FFFFFFFFFFFFFFFFFFFFFFFF95D8B144C28651C89450C7
+            9250CA9527A964E7F4EAFFFFFFFFFFFFA3A3A3989898CDCDCDFFFFFFFFFFFFFF
+            FFFFFFFFFFD1D1D1989898A3A3A3A3A3A3A0A0A09B9B9BF6F6F6FFFFFFFFFFFF
+            F5FBF79FD9B9FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7DD0A23CBE8050C8
+            9451CB9626A061F0F9F4FFFFFFFFFFFFFBFBFBD6D6D6FFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFC3C3C3979797A3A3A3A0A0A09C9C9CFAFAFAFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF94D5B023B1
+            6D2BA766FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFD1D1D18E8E8E9F9F9FFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFA3D9
+            BAF7FBF9FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFD7D7D7FBFBFBFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+          NumGlyphs = 2
+          OnClick = SdBtInsereProdutoClick
+        end
+        object SBtBuscaPedido: TSpeedButton
+          Left = 890
+          Top = 26
+          Width = 128
+          Height = 29
+          Caption = 'Busca Pedido'
+          Glyph.Data = {
+            36060000424D3606000000000000360000002800000020000000100000000100
+            1800000000000006000000000000000000000000000000000000FFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFB9C2DA939AB6E1DADDFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDFDFDFC6C6C6ECECECFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB7BB
+            D4348FC94A95C0535C83FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFDEDEDEA0A0A09C9C9CA5A5A5FFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB6BEDA2790
+            CD7EF0FF1A8AEC1C57ABFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFDFDFDF979797B3B3B39E9E9EA5A5A5FFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFB8C1DD3390D27FEF
+            FF2699F02160BAE4E7F0FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFE0E0E0A1A1A1B2B2B2A0A0A09F9F9FF5F5F5FFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBDCBE52697DB7FEEFF1684
+            E62165C1FFFFFDFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFE3E3E3999999B2B2B29D9D9DA0A0A0FFFFFFFFFFFFFFFFFFFFFFFF
+            FFFFFF9D9CA7605A67675F6A645B69A9A4ABFFFFFFBAC7E02B98E02598EE226C
+            C9E4E9F3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCDCDCDA6A6A6A7A7A7ABABABD3
+            D3D3FFFFFFDADADA9C9C9C9E9E9EA1A1A1F3F3F3FFFFFFFFFFFFFFFFFFDADBE2
+            57473EAE9467FFF0C0FFFAD7FFFED19EA28E382F417F738794ADC9387ED6FFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFECECEC8E8E8E9D9D9DB8B8B8BABABAB8B8B8A0
+            A0A0898989999999B7B7B7ADADADFFFFFFFFFFFFFFFFFFFFFFFFEEEEF4645A53
+            E8B480FFC699FFDDBFFFECD0FFF6D9FFFFF1C1CFC8383341F3EDEFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFF5F5F59A9A9AAAAAAAB2B2B2B7B7B7BABABABBBBBBC1
+            C1C1B1B1B1878787F5F5F5FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF9B9496BF8E60
+            EAAE83EDB082FFE0C2FFECD3FFF6DDFFFBEBFFFFFFA9B1A7A9A4AAFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFB6B6B69F9F9FACACACACACACB7B7B7BABABABABABABD
+            BDBDC3C3C3A5A5A5D2D2D2FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF83706BDBA16F
+            D99F74FCC69DFFE2C8FFECD6FFF1D9FFF7E2FFFBE5FFFFE16F6776FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFF989898A8A8A8A8A8A8B2B2B2B8B8B8BABABABBBBBBBC
+            BCBCBDBDBDBBBBBBADADADFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF8B6F6FD59968
+            ECB387E4AF88FFCAA0FFE6CFFFEDD7FFEFD6FFF2D6FFFCD7867D88F8F9F9FFFF
+            FFFFFFFFFFFFFFFFFFFF909090A6A6A6ACACACADADADB3B3B3B9B9B9BABABABA
+            BABABABABABABABAADADADFDFDFDFFFFFFFFFFFFFFFFFFFFFFFF8B7474CF915E
+            F9C59FFFEFDFFFECDDFFCDA6FFEBDBFFE9D1FFEAD2FFFBD27C7583FFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFF939393A4A4A4B1B1B1BBBBBBBBBBBBB3B3B3BABABABA
+            BABAB9B9B9BABABAACACACFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFADA2A1B47D4E
+            F4BC92FFE6D0FFEFE1F6BF95FFD1ADF9C59AFFDAB5D0BB8DA39FAEFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFB7B7B79C9C9CAFAFAFB9B9B9BBBBBBB0B0B0B4B4B4B1
+            B1B1B6B6B6A7A7A7CBCBCBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDEDEE5927358
+            D59564F5BF96FFCFA9FAC095D99E72F0B387F6C48E7B6C65FCFEFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFE5E5E5999999A5A5A5AFAFAFB4B4B4B1B1B1A8A8A8AD
+            ADADAEAEAE969696FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCFD0DF
+            97795DB68152D29461D29665E3A976CE9F70898179DCDBE5FFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFDDDDDD9B9B9B9D9D9DA5A5A5A5A5A5A9A9A9A3
+            A3A3A4A4A4EAEAEAFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+            E2E2E8B9AEADA28987A58C89A18F8CB4ADAEF0F0F6FFFFFFFFFFFFFFFFFFFFFF
+            FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE9E9E9C2C2C2A4A4A4A3A3A3A9A9A9C4
+            C4C4F7F7F7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+          NumGlyphs = 2
+          OnClick = SBtBuscaPedidoClick
+        end
+        object GroupBox1: TGroupBox
+          Left = 4
+          Top = 0
+          Width = 147
+          Height = 55
+          Caption = 'N'#186' Pedido'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -15
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 0
+          object EditPedido: TEdit
+            Left = 9
+            Top = 22
+            Width = 129
+            Height = 26
+            Cursor = crDrag
+            Color = 14680063
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            ParentShowHint = False
+            ShowHint = False
+            TabOrder = 0
+            Text = '0000'
+          end
+        end
+        object DateTimePedido: TDateTimePicker
+          Left = 831
+          Top = 90
+          Width = 186
+          Height = 21
+          Date = 46110.477888414360000000
+          Time = 46110.477888414360000000
+          TabOrder = 1
+          OnKeyDown = DateTimePedidoKeyDown
+          OnKeyPress = DateTimePedidoKeyPress
+        end
+        object DBEditNomeCliente: TEdit
+          Left = 111
+          Top = 90
+          Width = 700
+          Height = 21
+          CharCase = ecUpperCase
+          Color = 14680063
+          TabOrder = 2
+        end
+        object DBEditCodigo: TEdit
+          Left = 8
+          Top = 91
+          Width = 97
+          Height = 21
+          TabOrder = 3
+          OnChange = DBEditCodigoChange
+          OnExit = DBEditCodigoExit
+          OnKeyDown = DBEditCodigoKeyDown
+          OnKeyPress = DBEditCodigoKeyPress
+        end
+      end
+      object EditQtd: TMaskEdit
+        Left = 656
+        Top = 158
+        Width = 121
+        Height = 21
+        TabOrder = 4
+        Text = '0,00'
+        OnExit = EditQtdExit
+        OnKeyDown = EditQtdKeyDown
+      end
+    end
+    object Panel3: TPanel
+      Left = 1
+      Top = 408
+      Width = 1028
+      Height = 54
+      Align = alBottom
+      TabOrder = 2
+      object GroupBox2: TGroupBox
+        Left = 834
+        Top = 2
+        Width = 185
+        Height = 41
+        Caption = 'Total Pedido'
+        TabOrder = 0
+        DesignSize = (
+          185
+          41)
+        object LabelVlrTotal: TLabel
+          Left = 76
+          Top = 9
+          Width = 53
+          Height = 29
+          Anchors = [akLeft, akRight, akBottom]
+          Caption = '0,00'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clNavy
+          Font.Height = -24
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+      end
+    end
+  end
+end

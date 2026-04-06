@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2026/01/19 17:54:28.000.293,=C:\Users\preci\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/01/19 18:02:35.000.363,=C:\Users\preci\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/02/02 14:41:12.000.106,=C:\Users\preci\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/02/02 15:33:07.000.582,=C:\Users\preci\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/26 10:16:12.000.789,=C:\Users\preci\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/26 10:18:56.000.182,C:\TesteCitel\PedidoVenda\Projeto.dfm=C:\Users\preci\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.dfm</Transaction>
+    <Transaction>2026/03/26 10:18:56.000.182,C:\TesteCitel\PedidoVenda\Projeto.pas=C:\Users\preci\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/03/26 10:19:17.000.168,C:\TesteCitel\PedidoVenda\PedidoVenda.dproj=C:\Users\preci\OneDrive\Documentos\Embarcadero\Studio\Projects\Project1.dproj</Transaction>
+    <Transaction>2026/03/26 15:19:57.000.037,=C:\TesteCitel\PedidoVenda\Unit2.pas</Transaction>
+    <Transaction>2026/03/26 15:20:57.000.908,=C:\TesteCitel\PedidoVenda\Unit1.pas</Transaction>
+    <Transaction>2026/03/26 15:21:24.000.286,C:\TesteCitel\PedidoVenda\Unit1.pas=C:\TesteCitel\PedidoVenda\Unit\DModulo.pas</Transaction>
+    <Transaction>2026/03/26 15:22:09.000.624,C:\TesteCitel\PedidoVenda\Unit\DModulo.pas=</Transaction>
+    <Transaction>2026/03/26 15:22:38.000.299,=C:\TesteCitel\PedidoVenda\Unit1.pas</Transaction>
+    <Transaction>2026/03/26 15:24:25.000.806,C:\TesteCitel\PedidoVenda\Unit1.pas=C:\TesteCitel\PedidoVenda\DModulo.pas</Transaction>
+    <Transaction>2026/03/26 15:24:25.000.806,C:\TesteCitel\PedidoVenda\Unit1.dfm=C:\TesteCitel\PedidoVenda\DModulo.dfm</Transaction>
+    <Transaction>2026/03/27 09:28:38.000.747,=C:\TesteCitel\PedidoVenda\Unit1.pas</Transaction>
+    <Transaction>2026/03/27 09:29:12.000.454,C:\TesteCitel\PedidoVenda\Unit1.pas=C:\TesteCitel\PedidoVenda\Unit\UFuncoes.pas</Transaction>
+    <Transaction>2026/03/30 15:14:30.000.391,=C:\TesteCitel\PedidoVenda\Unit1.pas</Transaction>
+    <Transaction>2026/03/30 15:19:22.000.415,C:\TesteCitel\PedidoVenda\Unit1.dfm=C:\TesteCitel\PedidoVenda\Unit\FormBuscaPedido.dfm</Transaction>
+    <Transaction>2026/03/30 15:19:22.000.415,C:\TesteCitel\PedidoVenda\Unit1.pas=C:\TesteCitel\PedidoVenda\Unit\FormBuscaPedido.pas</Transaction>
+  </Transactions>
+</BorlandProject>
